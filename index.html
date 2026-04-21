@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hey 🙂</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 15px;
+}
+
+.container {
+    width: 100%;
+    max-width: 420px;
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    text-align: center;
+    animation: fadeIn 0.4s ease;
+}
+
+h2 { margin-bottom: 10px; }
+p { margin: 8px 0; }
+
+button {
+    margin-top: 15px;
+    padding: 14px;
+    width: 100%;
+    border: none;
+    border-radius: 25px;
+    background: #ff6b6b;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ff4b4b;
+    transform: scale(1.03);
+}
+
+#noBtn {
+    background: #888;
+    position: relative;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="content">
+    <h2>⚠️ Hey</h2>
+    <p>This is just something small… but it matters 😅</p>
+    <button onclick="nextPage()">Continue</button>
+</div>
+
+<script>
+let page = 1;
+
+function nextPage() {
+    const c = document.getElementById("content");
+    page++;
+
+    if (page === 2) {
+        c.innerHTML = `
+        <h2>Hey…</h2>
+        <p>This might feel random, but I wanted you to see this</p>
+        <button onclick="nextPage()">Continue</button>`;
+    }
+
+    else if (page === 3) {
+        c.innerHTML = `
+        <h2>Question 🤨</h2>
+        <p>Are you still a bit upset with me?</p>
+        <button onclick="nextPage()">Maybe 😅</button>
+        <button id="noBtn" onclick="moveBtn()">Not really 🙂</button>`;
+    }
+
+    else if (page === 4) {
+        c.innerHTML = `
+        <h2>Fair enough 😅</h2>
+        <p>I just didn’t want to leave things like that between us</p>
+        <button onclick="nextPage()">Continue</button>`;
+    }
+
+    else if (page === 5) {
+        c.innerHTML = `
+        <h2>About Thursday…</h2>
+        <p>I got a bit carried away that day, more than I should have</p>
+        <button onclick="nextPage()">Continue</button>`;
+    }
+
+    else if (page === 6) {
+        c.innerHTML = `
+        <h2>Honestly</h2>
+        <p>That wasn’t really me, and I know I could’ve handled it better</p>
+        <button onclick="nextPage()">Continue</button>`;
+    }
+
+    else if (page === 7) {
+        c.innerHTML = `
+        <h2>Jokes apart</h2>
+        <p>If that made you uncomfortable, I’m genuinely sorry</p>
+        <button onclick="nextPage()">Next</button>`;
+    }
+
+    else if (page === 8) {
+        c.innerHTML = `
+        <h2>Real talk</h2>
+        <p>I didn’t mean to make things weird between us, that actually matters to me</p>
+        <button onclick="nextPage()">Last one</button>`;
+    }
+
+    else if (page === 9) {
+        c.innerHTML = `
+        <h2>🙂</h2>
+        <p>I just wanted to say this properly instead of ignoring it</p>
+        <button onclick="nextPage()">Finish</button>`;
+    }
+
+    else if (page === 10) {
+        c.innerHTML = `
+        <h2>🙂</h2>
+        <p>One last thing…</p>
+        <p>You actually matter to me more than I say.</p>
+        <p>So yeah… I didn’t like messing that up.</p>
+        <p>Hope you smile a little reading this 🙂</p>`;
+    }
+}
+
+function moveBtn() {
+    const btn = document.getElementById("noBtn");
+
+    if (!btn.dataset.count) {
+        btn.dataset.count = 0;
+    }
+
+    btn.dataset.count++;
+
+    btn.style.position = "absolute";
+    btn.style.top = Math.random() * 250 + "px";
+    btn.style.left = Math.random() * 250 + "px";
+
+    if (btn.dataset.count >= 5) {
+        btn.style.display = "none";
+    }
+}
+</script>
+
+</body>
+</html>
